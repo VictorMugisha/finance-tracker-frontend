@@ -167,50 +167,48 @@ export default function RecurringContributionDetailPage() {
               <p className="mt-1 text-sm text-muted-foreground">{recurring.description}</p>
             ) : null}
           </div>
-          {canCreate || canWrite ? (
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <div className="hidden shrink-0 flex-wrap items-center gap-2 md:flex">
-                {canCreate && !isClosed ? (
-                  <Button onClick={openRollover}>
-                    <RefreshCw className="size-4" />
-                    Roll over
-                  </Button>
-                ) : null}
-                {canWrite && !isClosed ? (
-                  <Button variant="outline" onClick={openEdit}>
-                    <Pencil className="size-4" />
-                    Edit
-                  </Button>
-                ) : null}
-                {canWrite && !isClosed ? (
-                  <Button variant="outline" onClick={() => setCloseOpen(true)}>
-                    <Lock className="size-4" />
-                    Close
-                  </Button>
-                ) : null}
-                {canWrite && isClosed ? (
-                  <Button variant="outline" onClick={() => void reopen()}>
-                    <LockOpen className="size-4" />
-                    Reopen
-                  </Button>
-                ) : null}
-              </div>
-              <div className="shrink-0 md:hidden">
-                <RecurringDetailActionsMenu
-                  recurring={recurring}
-                  canCreate={canCreate}
-                  canWrite={canWrite}
-                  onRollover={openRollover}
-                  onEdit={openEdit}
-                  onClose={() => setCloseOpen(true)}
-                  onReopen={() => void reopen()}
-                />
-              </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="hidden shrink-0 flex-wrap items-center gap-2 md:flex">
+              {canCreate && !isClosed ? (
+                <Button onClick={openRollover}>
+                  <RefreshCw className="size-4" />
+                  Roll over
+                </Button>
+              ) : null}
+              {canWrite && !isClosed ? (
+                <Button variant="outline" onClick={openEdit}>
+                  <Pencil className="size-4" />
+                  Edit
+                </Button>
+              ) : null}
+              {canWrite && !isClosed ? (
+                <Button variant="outline" onClick={() => setCloseOpen(true)}>
+                  <Lock className="size-4" />
+                  Close
+                </Button>
+              ) : null}
+              {canWrite && isClosed ? (
+                <Button variant="outline" onClick={() => void reopen()}>
+                  <LockOpen className="size-4" />
+                  Reopen
+                </Button>
+              ) : null}
             </div>
-          ) : null}
+            <div className="shrink-0 md:hidden">
+              <RecurringDetailActionsMenu
+                recurring={recurring}
+                canCreate={canCreate}
+                canWrite={canWrite}
+                onRollover={openRollover}
+                onEdit={openEdit}
+                onClose={() => setCloseOpen(true)}
+                onReopen={() => void reopen()}
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-3 gap-3">
+        <div className="mb-4 grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="rounded-lg border p-3">
             <p className="text-xs text-muted-foreground">Target / period</p>
             <p className="text-lg font-semibold">
