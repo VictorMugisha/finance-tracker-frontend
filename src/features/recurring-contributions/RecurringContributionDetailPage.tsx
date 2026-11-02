@@ -1,8 +1,9 @@
 import { useState } from "react"
-import { ArrowLeft, Lock, LockOpen, Pencil, RefreshCw } from "lucide-react"
-import { useNavigate, useParams } from "react-router-dom"
+import { ArrowLeft, Inbox, Lock, LockOpen, Pencil, RefreshCw } from "lucide-react"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import AppHeader from "@/components/shared/AppHeader"
 import ConfirmDialog from "@/components/shared/ConfirmDialog"
+import EmptyState from "@/components/shared/EmptyState"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -107,7 +108,7 @@ export default function RecurringContributionDetailPage() {
               <Skeleton className="h-4 w-64" />
             </div>
           </div>
-          <div className="mb-4 grid grid-cols-3 gap-3">
+          <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => (
               <Skeleton key={index} className="h-20 rounded-lg" />
             ))}
@@ -208,7 +209,7 @@ export default function RecurringContributionDetailPage() {
           </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           <div className="rounded-lg border p-3">
             <p className="text-xs text-muted-foreground">Target / period</p>
             <p className="text-lg font-semibold">
@@ -233,15 +234,16 @@ export default function RecurringContributionDetailPage() {
 
           <TabsContent value="periods">
             {periods.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No periods yet.</p>
+              <EmptyState
+                icon={<RefreshCw className="size-5" />}
+                title="No periods yet"
+                description="Roll over to create the first period of this round."
+              />
             ) : (
               <ul className="flex flex-col gap-2">
                 {periods.map((period) => (
                   <li key={period.id}>
-                    <Card
-                      className="cursor-pointer"
-                      onClick={() => navigate(`/contributions/${period.id}`)}
-                    >
+                    <Card className="relative">
                       <CardContent className="flex items-center gap-4 p-4">
                         <div className="min-w-0 flex-1">
                           <p className="font-medium">{period.title}</p>
@@ -262,7 +264,7 @@ export default function RecurringContributionDetailPage() {
                           {period.status}
                         </span>
                         {canWrite ? (
-                          <div className="shrink-0" onClick={(event) => event.stopPropagation()}>
+                          <div className="relative z-10 shrink-0">
                             <PeriodActionsMenu
                               period={period}
                               onEdit={(p) => openRename({ id: p.id, title: p.title })}
@@ -270,6 +272,11 @@ export default function RecurringContributionDetailPage() {
                           </div>
                         ) : null}
                       </CardContent>
+                      <Link
+                        to={`/contributions/${period.id}`}
+                        className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label={`View ${period.title}`}
+                      />
                     </Card>
                   </li>
                 ))}
@@ -279,7 +286,11 @@ export default function RecurringContributionDetailPage() {
 
           <TabsContent value="cumulative">
             {members.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No member activity yet.</p>
+              <EmptyState
+                icon={<Inbox className="size-5" />}
+                title="No member activity yet"
+                description="Payments and assignments will be summarized here."
+              />
             ) : (
               <div className="overflow-x-auto">
                 <Table>

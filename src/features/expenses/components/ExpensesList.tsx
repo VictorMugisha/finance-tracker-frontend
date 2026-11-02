@@ -1,5 +1,7 @@
 import { format } from "date-fns"
 import { Card, CardContent } from "@/components/ui/card"
+import EmptyState from "@/components/shared/EmptyState"
+import { Receipt } from "lucide-react"
 import {
   Table,
   TableBody,
@@ -29,7 +31,13 @@ function TypeBadge({ type }: { type: ExpenseDto["type"] }) {
 
 export default function ExpensesList({ expenses, canWrite, onEdit }: ExpensesListProps) {
   if (expenses.length === 0) {
-    return <p className="text-sm text-muted-foreground">No expenses found.</p>
+    return (
+      <EmptyState
+        icon={<Receipt className="size-5" />}
+        title="No expenses found"
+        description="Expenses you record will show up here."
+      />
+    )
   }
 
   function renderActions(expense: ExpenseDto) {

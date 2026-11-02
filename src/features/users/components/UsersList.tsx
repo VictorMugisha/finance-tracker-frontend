@@ -1,4 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
+import EmptyState from "@/components/shared/EmptyState"
+import { UserCog } from "lucide-react"
 import {
   Table,
   TableBody,
@@ -38,7 +40,13 @@ export default function UsersList({
   onToggleActive,
 }: UsersListProps) {
   if (users.length === 0) {
-    return <p className="text-sm text-muted-foreground">No users found.</p>
+    return (
+      <EmptyState
+        icon={<UserCog className="size-5" />}
+        title="No users found"
+        description="Create user accounts to control access and permissions."
+      />
+    )
   }
 
   function renderActions(user: UserDto) {

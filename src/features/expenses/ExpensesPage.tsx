@@ -81,12 +81,12 @@ export default function ExpensesPage() {
           ) : null}
         </div>
 
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <SearchableSelectDropdown
             options={typeOptions}
             value={typeFilter}
             onChange={(value) => setTypeFilter(value as ExpenseType | "all")}
-            triggerClassName="w-44"
+            triggerClassName="w-full sm:w-44"
             searchPlaceholder="Search..."
             emptyMessage="No results found."
           />
@@ -95,7 +95,7 @@ export default function ExpensesPage() {
               options={contributionOptions}
               value={contributionFilter}
               onChange={setContributionFilter}
-              triggerClassName="w-56"
+              triggerClassName="w-full sm:w-56"
               searchPlaceholder="Search..."
               emptyMessage="No results found."
             />

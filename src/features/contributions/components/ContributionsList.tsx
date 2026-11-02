@@ -1,4 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card"
+import EmptyState from "@/components/shared/EmptyState"
+import { Wallet } from "lucide-react"
+import { Link } from "react-router-dom"
 import {
   Table,
   TableBody,
@@ -54,7 +57,13 @@ export default function ContributionsList({
   onClose,
 }: ContributionsListProps) {
   if (contributions.length === 0) {
-    return <p className="text-sm text-muted-foreground">No contributions found.</p>
+    return (
+      <EmptyState
+        icon={<Wallet className="size-5" />}
+        title="No contributions found"
+        description="Create your first contribution to start collecting from members."
+      />
+    )
   }
 
   function renderActions(contribution: ContributionDto) {
@@ -111,7 +120,7 @@ export default function ContributionsList({
       <ul className="flex flex-col gap-3 md:hidden">
         {contributions.map((contribution) => (
           <li key={contribution.id}>
-            <Card className="cursor-pointer" onClick={() => onViewReport(contribution)}>
+            <Card className="relative">
               <CardContent className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{contribution.title}</p>
@@ -119,10 +128,7 @@ export default function ContributionsList({
                     {formatMoney(contribution.totalCollected)}
                   </p>
                 </div>
-                <div
-                  className="flex shrink-0 items-center gap-2"
-                  onClick={(event) => event.stopPropagation()}
-                >
+                <div className="relative z-10 flex shrink-0 items-center gap-2">
                   <div className="flex flex-col items-end gap-1">
                     <TypeBadge type={contribution.type} />
                     <StatusBadge status={contribution.status} />
@@ -130,6 +136,11 @@ export default function ContributionsList({
                   {renderActions(contribution)}
                 </div>
               </CardContent>
+              <Link
+                to={`/contributions/${contribution.id}`}
+                className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`View ${contribution.title}`}
+              />
             </Card>
           </li>
         ))}

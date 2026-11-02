@@ -97,7 +97,7 @@ export default function ContributionDetailPage() {
             </div>
             <Skeleton className="h-11 w-32" />
           </div>
-          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
               <Skeleton key={index} className="h-20 rounded-lg" />
             ))}
@@ -304,7 +304,7 @@ export default function ContributionDetailPage() {
           ) : null}
         </div>
 
-        <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
           {isTargeted ? (
             <SummaryCard label="Target" value={contribution.targetAmount ?? "0"} />
           ) : null}

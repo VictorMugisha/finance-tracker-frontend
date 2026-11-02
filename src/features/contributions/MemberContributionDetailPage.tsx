@@ -1,8 +1,9 @@
 import { useState } from "react"
-import { ArrowLeft, Loader2, Pencil, Plus } from "lucide-react"
+import { ArrowLeft, Banknote, Loader2, Pencil, Plus } from "lucide-react"
 import { useNavigate, useParams } from "react-router-dom"
 import { format } from "date-fns"
 import AppHeader from "@/components/shared/AppHeader"
+import EmptyState from "@/components/shared/EmptyState"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/features/auth/hooks/useAuth"
 import { useAssignments } from "@/features/assignments/hooks/useAssignments"
@@ -15,6 +16,7 @@ import { useRemountKey } from "@/hooks/useRemountKey"
 import { useDocumentTitle } from "@/hooks/useDocumentTitle"
 import { formatMoney } from "@/utils/format"
 import { useContributionDetail } from "./hooks/useContributionDetail"
+import MemberDetailActionsMenu from "./components/MemberDetailActionsMenu"
 import type { OpenMemberReportItem, TargetedMemberReportItem } from "./types/contribution"
 
 export default function MemberContributionDetailPage() {
@@ -149,22 +151,35 @@ export default function MemberContributionDetailPage() {
             <p className="text-sm text-muted-foreground">{contribution.title}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {canEditAssignment && assignment ? (
-              <Button onClick={openEditAssignment}>
-                <Pencil className="size-4" />
-                Edit Assignment
-              </Button>
-            ) : null}
-            {canRecordPayment ? (
-              <Button variant="outline" onClick={openAddPayment}>
-                <Plus className="size-4" />
-                Add Payment
-              </Button>
+            <div className="hidden shrink-0 flex-wrap items-center gap-2 md:flex">
+              {canEditAssignment && assignment ? (
+                <Button onClick={openEditAssignment}>
+                  <Pencil className="size-4" />
+                  Edit Assignment
+                </Button>
+              ) : null}
+              {canRecordPayment ? (
+                <Button variant="outline" onClick={openAddPayment}>
+                  <Plus className="size-4" />
+                  Add Payment
+                </Button>
+              ) : null}
+            </div>
+            {(canEditAssignment && assignment) || canRecordPayment ? (
+              <div className="shrink-0 md:hidden">
+                <MemberDetailActionsMenu
+                  memberName={memberName}
+                  canEditAssignment={canEditAssignment && Boolean(assignment)}
+                  canRecordPayment={canRecordPayment}
+                  onEditAssignment={openEditAssignment}
+                  onAddPayment={openAddPayment}
+                />
+              </div>
             ) : null}
           </div>
         </div>
 
-        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {isTargeted && memberEntry ? (
             <>
               <div className="rounded-lg border p-3">
@@ -202,7 +217,11 @@ export default function MemberContributionDetailPage() {
             <Loader2 className="size-5 animate-spin text-muted-foreground" />
           </div>
         ) : payments.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No payments yet.</p>
+          <EmptyState
+            icon={<Banknote className="size-5" />}
+            title="No payments yet"
+            description="Payments recorded for this member will appear here."
+          />
         ) : (
           <ul className="flex flex-col gap-2">
             {payments.map((payment) => (

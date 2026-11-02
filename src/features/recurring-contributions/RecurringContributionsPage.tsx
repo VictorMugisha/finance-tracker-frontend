@@ -1,7 +1,8 @@
 import { useState } from "react"
-import { Loader2, Plus } from "lucide-react"
-import { useNavigate } from "react-router-dom"
+import { Loader2, Plus, RefreshCw } from "lucide-react"
+import { Link, useNavigate } from "react-router-dom"
 import AppHeader from "@/components/shared/AppHeader"
+import EmptyState from "@/components/shared/EmptyState"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -80,7 +81,11 @@ export default function RecurringContributionsPage() {
         ) : error ? (
           <p className="text-sm text-destructive">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No recurring contributions yet.</p>
+          <EmptyState
+            icon={<RefreshCw className="size-5" />}
+            title="No recurring contributions yet"
+            description="Set up a recurring round to roll over new periods automatically."
+          />
         ) : (
           <>
             <div className="hidden md:block">
@@ -137,10 +142,7 @@ export default function RecurringContributionsPage() {
             <ul className="flex flex-col gap-3 md:hidden">
               {items.map((recurring) => (
                 <li key={recurring.id}>
-                  <Card
-                    className="cursor-pointer"
-                    onClick={() => navigate(`/recurring-contributions/${recurring.id}`)}
-                  >
+                  <Card className="relative">
                     <CardContent className="flex items-center justify-between gap-4">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{recurring.title}</p>
@@ -154,10 +156,7 @@ export default function RecurringContributionsPage() {
                           </p>
                         ) : null}
                       </div>
-                      <div
-                        className="flex shrink-0 items-center gap-2"
-                        onClick={(event) => event.stopPropagation()}
-                      >
+                      <div className="relative z-10 flex shrink-0 items-center gap-2">
                         <span
                           className={cn(
                             "rounded-full px-2 py-0.5 text-xs font-medium",
@@ -173,6 +172,11 @@ export default function RecurringContributionsPage() {
                         ) : null}
                       </div>
                     </CardContent>
+                    <Link
+                      to={`/recurring-contributions/${recurring.id}`}
+                      className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-label={`View ${recurring.title}`}
+                    />
                   </Card>
                 </li>
               ))}

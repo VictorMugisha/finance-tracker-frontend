@@ -6,6 +6,7 @@ import {
   ChevronUp,
   Plus,
   Receipt,
+  RefreshCw,
   UserCheck,
   UserCog,
   Users,
@@ -156,7 +157,7 @@ export default function DashboardPage() {
         ) : null}
 
         {hasReports && stats ? (
-          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             <StatCard icon={<Users className="size-4" />} label="Members" value={stats.members} />
             <StatCard icon={<UserCheck className="size-4" />} label="Users" value={stats.users} />
             <StatCard
@@ -178,7 +179,7 @@ export default function DashboardPage() {
         ) : null}
 
         {hasReports && (statsStatus === "idle" || statsStatus === "loading") && !stats ? (
-          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 5 }).map((_, index) => (
               <Skeleton key={index} className="h-16 rounded-xl" />
             ))}
@@ -204,6 +205,17 @@ export default function DashboardPage() {
                 <div>
                   <p className="font-medium">Contributions</p>
                   <p className="text-sm text-muted-foreground">View rounds and reports</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/recurring-contributions" className="group">
+            <Card className="transition-colors group-hover:bg-muted">
+              <CardContent className="flex items-center gap-3 p-4">
+                <RefreshCw className="size-5 text-muted-foreground" />
+                <div>
+                  <p className="font-medium">Recurring</p>
+                  <p className="text-sm text-muted-foreground">Rolling savings rounds</p>
                 </div>
               </CardContent>
             </Card>

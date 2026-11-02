@@ -92,7 +92,7 @@ export default function ContributionsPage() {
             onChange={(event) => setSearch(event.target.value)}
             className="sm:max-w-xs"
           />
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <SearchableSelectDropdown
               options={[
                 { value: "all", label: "All types" },
@@ -101,7 +101,7 @@ export default function ContributionsPage() {
               ]}
               value={type}
               onChange={(value) => setType(value as ContributionType | "all")}
-              triggerClassName="w-36"
+              triggerClassName="w-full sm:w-36"
               searchPlaceholder="Search..."
               emptyMessage="No results found."
             />
@@ -113,7 +113,7 @@ export default function ContributionsPage() {
               ]}
               value={statusFilter}
               onChange={(value) => setStatusFilter(value as ContributionStatus | "all")}
-              triggerClassName="w-36"
+              triggerClassName="w-full sm:w-36"
               searchPlaceholder="Search..."
               emptyMessage="No results found."
             />

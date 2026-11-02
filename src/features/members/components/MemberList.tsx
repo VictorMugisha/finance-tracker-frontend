@@ -1,4 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
+import EmptyState from "@/components/shared/EmptyState"
+import { Users } from "lucide-react"
 import {
   Table,
   TableBody,
@@ -26,7 +28,13 @@ export default function MemberList({
   onCreateUser,
 }: MemberListProps) {
   if (members.length === 0) {
-    return <p className="text-sm text-muted-foreground">No members found.</p>
+    return (
+      <EmptyState
+        icon={<Users className="size-5" />}
+        title="No members found"
+        description="Add members to start tracking contributions and payments."
+      />
+    )
   }
 
   function renderActions(member: MemberDto) {
