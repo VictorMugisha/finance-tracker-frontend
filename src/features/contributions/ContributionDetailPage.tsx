@@ -21,6 +21,7 @@ import { useRemountKey } from "@/hooks/useRemountKey"
 import { useDocumentTitle } from "@/hooks/useDocumentTitle"
 import { formatMoney } from "@/utils/format"
 import ReportTable from "./components/ReportTable"
+import ContributionDetailActionsMenu from "./components/ContributionDetailActionsMenu"
 import { useContributionDetail } from "./hooks/useContributionDetail"
 
 function SummaryCard({
@@ -269,25 +270,37 @@ export default function ContributionDetailPage() {
             ) : null}
           </div>
           {canUpdate || canRecordExpense ? (
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              {canRecordExpense ? (
-                <Button variant="outline" onClick={openRecordExpense}>
-                  <Receipt className="size-4" />
-                  Record expense
-                </Button>
-              ) : null}
-              {canUpdate && isOpen ? (
-                <Button variant="outline" onClick={() => setCloseOpen(true)}>
-                  <Lock className="size-4" />
-                  Close
-                </Button>
-              ) : canUpdate ? (
-                <Button variant="outline" onClick={() => void reopen()}>
-                  <LockOpen className="size-4" />
-                  Reopen
-                </Button>
-              ) : null}
-            </div>
+            <>
+              <div className="hidden shrink-0 flex-wrap items-center gap-2 md:flex">
+                {canRecordExpense ? (
+                  <Button variant="outline" onClick={openRecordExpense}>
+                    <Receipt className="size-4" />
+                    Record expense
+                  </Button>
+                ) : null}
+                {canUpdate && isOpen ? (
+                  <Button variant="outline" onClick={() => setCloseOpen(true)}>
+                    <Lock className="size-4" />
+                    Close
+                  </Button>
+                ) : canUpdate ? (
+                  <Button variant="outline" onClick={() => void reopen()}>
+                    <LockOpen className="size-4" />
+                    Reopen
+                  </Button>
+                ) : null}
+              </div>
+              <div className="shrink-0 md:hidden">
+                <ContributionDetailActionsMenu
+                  contribution={contribution}
+                  canUpdate={canUpdate}
+                  canRecordExpense={canRecordExpense}
+                  onRecordExpense={openRecordExpense}
+                  onClose={() => setCloseOpen(true)}
+                  onReopen={() => void reopen()}
+                />
+              </div>
+            </>
           ) : null}
         </div>
 

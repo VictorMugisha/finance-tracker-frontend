@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import AppHeader from "@/components/shared/AppHeader"
 import ConfirmDialog from "@/components/shared/ConfirmDialog"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -21,6 +22,8 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle"
 import { formatMoney } from "@/utils/format"
 import RolloverDialog from "./components/RolloverDialog"
 import RenamePeriodDialog from "./components/RenamePeriodDialog"
+import PeriodActionsMenu from "./components/PeriodActionsMenu"
+import RecurringDetailActionsMenu from "./components/RecurringDetailActionsMenu"
 import RecurringContributionFormDialog, {
   type RecurringSubmitInput,
 } from "./components/RecurringContributionFormDialog"
@@ -164,32 +167,46 @@ export default function RecurringContributionDetailPage() {
               <p className="mt-1 text-sm text-muted-foreground">{recurring.description}</p>
             ) : null}
           </div>
-        </div>
-
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          {canCreate && !isClosed ? (
-            <Button onClick={openRollover}>
-              <RefreshCw className="size-4" />
-              Roll over
-            </Button>
-          ) : null}
-          {canWrite && !isClosed ? (
-            <Button variant="outline" onClick={openEdit}>
-              <Pencil className="size-4" />
-              Edit
-            </Button>
-          ) : null}
-          {canWrite && !isClosed ? (
-            <Button variant="outline" onClick={() => setCloseOpen(true)}>
-              <Lock className="size-4" />
-              Close
-            </Button>
-          ) : null}
-          {canWrite && isClosed ? (
-            <Button variant="outline" onClick={() => void reopen()}>
-              <LockOpen className="size-4" />
-              Reopen
-            </Button>
+          {canCreate || canWrite ? (
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="hidden shrink-0 flex-wrap items-center gap-2 md:flex">
+                {canCreate && !isClosed ? (
+                  <Button onClick={openRollover}>
+                    <RefreshCw className="size-4" />
+                    Roll over
+                  </Button>
+                ) : null}
+                {canWrite && !isClosed ? (
+                  <Button variant="outline" onClick={openEdit}>
+                    <Pencil className="size-4" />
+                    Edit
+                  </Button>
+                ) : null}
+                {canWrite && !isClosed ? (
+                  <Button variant="outline" onClick={() => setCloseOpen(true)}>
+                    <Lock className="size-4" />
+                    Close
+                  </Button>
+                ) : null}
+                {canWrite && isClosed ? (
+                  <Button variant="outline" onClick={() => void reopen()}>
+                    <LockOpen className="size-4" />
+                    Reopen
+                  </Button>
+                ) : null}
+              </div>
+              <div className="shrink-0 md:hidden">
+                <RecurringDetailActionsMenu
+                  recurring={recurring}
+                  canCreate={canCreate}
+                  canWrite={canWrite}
+                  onRollover={openRollover}
+                  onEdit={openEdit}
+                  onClose={() => setCloseOpen(true)}
+                  onReopen={() => void reopen()}
+                />
+              </div>
+            </div>
           ) : null}
         </div>
 
@@ -222,41 +239,40 @@ export default function RecurringContributionDetailPage() {
             ) : (
               <ul className="flex flex-col gap-2">
                 {periods.map((period) => (
-                  <li key={period.id} className="flex items-center gap-2">
-                    <button
-                      type="button"
+                  <li key={period.id}>
+                    <Card
+                      className="cursor-pointer"
                       onClick={() => navigate(`/contributions/${period.id}`)}
-                      className="flex flex-1 items-center justify-between gap-4 rounded-lg border px-4 py-3 text-left transition-colors hover:bg-muted"
                     >
-                      <div className="min-w-0">
-                        <p className="font-medium">{period.title}</p>
-                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                          <span>Collected {formatMoney(period.totalCollected)}</span>
-                          <span>Required {formatMoney(period.totalRequired)}</span>
-                          <span>Disbursed {formatMoney(period.totalDisbursed)}</span>
+                      <CardContent className="flex items-center gap-4 p-4">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium">{period.title}</p>
+                          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                            <span>Collected {formatMoney(period.totalCollected)}</span>
+                            <span>Required {formatMoney(period.totalRequired)}</span>
+                            <span>Disbursed {formatMoney(period.totalDisbursed)}</span>
+                          </div>
                         </div>
-                      </div>
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium",
-                          period.status === "OPEN"
-                            ? "bg-emerald-500/10 text-emerald-600"
-                            : "bg-muted text-muted-foreground"
-                        )}
-                      >
-                        {period.status}
-                      </span>
-                    </button>
-                    {canWrite ? (
-                      <Button
-                        variant="outline"
-                        className="shrink-0"
-                        onClick={() => openRename({ id: period.id, title: period.title })}
-                      >
-                        <Pencil className="size-4" />
-                        Edit
-                      </Button>
-                    ) : null}
+                        <span
+                          className={cn(
+                            "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium",
+                            period.status === "OPEN"
+                              ? "bg-emerald-500/10 text-emerald-600"
+                              : "bg-muted text-muted-foreground"
+                          )}
+                        >
+                          {period.status}
+                        </span>
+                        {canWrite ? (
+                          <div className="shrink-0" onClick={(event) => event.stopPropagation()}>
+                            <PeriodActionsMenu
+                              period={period}
+                              onEdit={(p) => openRename({ id: p.id, title: p.title })}
+                            />
+                          </div>
+                        ) : null}
+                      </CardContent>
+                    </Card>
                   </li>
                 ))}
               </ul>
