@@ -5,10 +5,4 @@ export interface LoginResponse {
   user: AuthUser
 }
 
-export interface CheckPhoneResponse {
-  exists: boolean
-  isActive: boolean
-  name: string | null
-}
-
 export type AuthStatus = "idle" | "loading" | "authenticated" | "unauthenticated"

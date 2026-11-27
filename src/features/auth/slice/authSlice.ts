@@ -5,7 +5,7 @@ import { toErrorToastPayload } from "@/api/errors"
 import type { AuthUser } from "@/types/auth-user"
 import { tokenStorage } from "@/utils/token"
 import { authApi } from "../api/authApi"
-import type { CheckPhoneResponse, LoginResponse } from "../types/auth"
+import type { LoginResponse } from "../types/auth"
 
 interface AuthState {
   user: AuthUser | null
@@ -26,18 +26,6 @@ export const login = createAsyncThunk<
     const envelope = await authApi.login(input)
     tokenStorage.set(envelope.data.token)
     return envelope
-  } catch (error) {
-    return rejectWithValue(toErrorToastPayload(error))
-  }
-})
-
-export const checkPhone = createAsyncThunk<
-  Envelope<CheckPhoneResponse>,
-  string,
-  { rejectValue: ErrorToastPayload }
->("auth/checkPhone", async (phone, { rejectWithValue }) => {
-  try {
-    return await authApi.checkPhone(phone)
   } catch (error) {
     return rejectWithValue(toErrorToastPayload(error))
   }

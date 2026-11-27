@@ -1,12 +1,7 @@
 import { api } from "@/api/api"
 import type { Envelope } from "@/api/types"
 import type { AuthUser } from "@/types/auth-user"
-import type { CheckPhoneResponse, LoginResponse } from "../types/auth"
-
-async function checkPhone(phone: string): Promise<Envelope<CheckPhoneResponse>> {
-  const res = await api.post<Envelope<CheckPhoneResponse>>("/auth/check-phone", { phone })
-  return res.data
-}
+import type { LoginResponse } from "../types/auth"
 
 async function login(input: { phone: string; password: string }): Promise<Envelope<LoginResponse>> {
   const res = await api.post<Envelope<LoginResponse>>("/auth/login", input)
@@ -19,7 +14,6 @@ async function me(): Promise<Envelope<{ user: AuthUser }>> {
 }
 
 export const authApi = {
-  checkPhone,
   login,
   me,
 }
