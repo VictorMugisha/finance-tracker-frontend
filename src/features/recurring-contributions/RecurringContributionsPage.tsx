@@ -63,7 +63,7 @@ export default function RecurringContributionsPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <AppHeader />
-      <main className="mx-auto w-full max-w-4xl flex-1 p-4">
+      <main className="mx-auto w-full max-w-5xl flex-1 py-4">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h1 className="text-xl font-semibold">Recurring contributions</h1>
           {canCreate ? (

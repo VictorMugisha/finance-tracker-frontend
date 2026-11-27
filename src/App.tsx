@@ -10,6 +10,7 @@ import RecurringContributionsPage from "@/features/recurring-contributions/Recur
 import DashboardPage from "@/features/dashboard/DashboardPage"
 import ExpensesPage from "@/features/expenses/ExpensesPage"
 import MembersPage from "@/features/members/MembersPage"
+import ProfilePage from "@/features/profile/ProfilePage"
 import UsersPage from "@/features/users/UsersPage"
 
 export default function App() {
@@ -86,6 +87,14 @@ export default function App() {
           element={
             <ProtectedRoute permission="users:read">
               <UsersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
             </ProtectedRoute>
           }
         />

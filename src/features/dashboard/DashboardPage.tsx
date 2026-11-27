@@ -89,7 +89,7 @@ export default function DashboardPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <AppHeader />
-      <main className="mx-auto w-full max-w-4xl flex-1 p-4">
+      <main className="mx-auto w-full max-w-5xl flex-1 py-4">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">Welcome back{user ? `, ${user.name}` : ""}</h1>

@@ -1,7 +1,14 @@
 import { useState } from "react"
-import { LogOut, Menu } from "lucide-react"
+import { ChevronDown, LogOut, Menu, User } from "lucide-react"
 import { Link, NavLink } from "react-router-dom"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "cn"
 import { useAuth } from "@/features/auth/hooks/useAuth"
@@ -44,12 +51,32 @@ export default function AppHeader() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          {user ? <span className="text-sm text-muted-foreground">{user.name}</span> : null}
           <ThemeToggle />
-          <Button variant="ghost" size="sm" onClick={logout}>
-            <LogOut className="size-4" />
-            <span className="hidden lg:inline">Logout</span>
-          </Button>
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-1">
+                  <span className="max-w-40 truncate text-sm text-muted-foreground">
+                    {user.name}
+                  </span>
+                  <ChevronDown className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link to="/profile">
+                    <User className="size-4" />
+                    Profile
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onClick={logout}>
+                  <LogOut className="size-4" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
@@ -85,6 +112,12 @@ export default function AppHeader() {
               </nav>
               <div className="mt-auto border-t p-4">
                 {user ? <p className="mb-3 text-sm text-muted-foreground">{user.name}</p> : null}
+                <Button asChild variant="outline" className="mb-2 w-full justify-start">
+                  <Link to="/profile" onClick={() => setSheetOpen(false)}>
+                    <User className="size-4" />
+                    Profile
+                  </Link>
+                </Button>
                 <Button
                   variant="outline"
                   className="w-full justify-start"

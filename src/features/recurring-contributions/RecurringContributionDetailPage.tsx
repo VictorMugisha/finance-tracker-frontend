@@ -93,7 +93,7 @@ export default function RecurringContributionDetailPage() {
     return (
       <div className="flex min-h-svh flex-col">
         <AppHeader />
-        <main className="mx-auto w-full max-w-4xl flex-1 p-4">
+        <main className="mx-auto w-full max-w-5xl flex-1 py-4">
           <button
             type="button"
             onClick={() => navigate("/recurring-contributions")}
@@ -138,7 +138,7 @@ export default function RecurringContributionDetailPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <AppHeader />
-      <main className="mx-auto w-full max-w-4xl flex-1 p-4">
+      <main className="mx-auto w-full max-w-5xl flex-1 py-4">
         <button
           type="button"
           onClick={() => navigate("/recurring-contributions")}
